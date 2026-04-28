@@ -8,11 +8,16 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-geist-mono)', 'monospace'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
       },
-      letterSpacing: {
-        widest: '0.2em',
+      colors: {
+        base: '#0a0a0a',
+        section: '#111111',
+        ink: '#f5f5f0',
+        muted: '#888880',
+        dim: '#444440',
+        border: '#222220',
       },
     },
   },

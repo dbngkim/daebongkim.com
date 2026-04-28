@@ -1,40 +1,38 @@
 import Link from 'next/link'
 import { posts } from '@/lib/data'
 
-export const metadata = {
-  title: 'Blog — Daebong Kim',
-}
+export const metadata = { title: 'Blog — Daebong Kim' }
 
 export default function BlogPage() {
   return (
-    <div className="max-w-6xl mx-auto px-6 py-12">
-      <div className="flex items-baseline justify-between mb-10">
-        <span className="text-xs tracking-widest text-gray-400">BLOG</span>
-        <span className="text-xs text-gray-300">{posts.length} posts</span>
-      </div>
+    <div className="bg-base text-ink min-h-screen">
+      <div className="max-w-7xl mx-auto px-8 py-12">
+        <p className="text-xs tracking-widest text-muted mb-10 uppercase">Blog</p>
 
-      <div className="divide-y divide-gray-100">
-        {posts.map((post) => (
-          <Link key={post.id} href={`/blog/${post.id}`} className="group flex gap-6 py-7">
-            <div
-              className="w-40 aspect-video flex-shrink-0 rounded"
-              style={{ backgroundColor: post.color }}
-            />
-            <div className="flex-1">
-              <p className="text-xs tracking-widest text-gray-400 mb-1.5">{post.category}</p>
-              <h2 className="text-base font-medium mb-1 group-hover:underline underline-offset-2 decoration-1">
-                {post.title}
-              </h2>
-              <p className="text-xs text-gray-400 mb-1 italic">{post.titleEn}</p>
-              <p className="text-sm text-gray-500 leading-relaxed mt-2">{post.excerpt}</p>
-              <div className="flex items-center gap-4 mt-3 text-xs text-gray-300">
-                <span>{post.date}</span>
-                <span>댓글 {post.comments}</span>
-                <span>좋아요 {post.likes}</span>
-              </div>
+        {/* Masonry grid */}
+        <div className="masonry">
+          {posts.map((post, i) => (
+            <div key={post.id} className="masonry-item group">
+              <Link href={`/blog/${post.id}`}>
+                <div
+                  className={`w-full mb-3 ${i % 3 === 1 ? 'aspect-[3/4]' : 'aspect-[4/3]'}`}
+                  style={{ backgroundColor: post.color }}
+                />
+                <p className="text-xs text-dim uppercase tracking-widest mb-1">{post.date}</p>
+                <p className="text-xs text-muted tracking-widest mb-2">{post.category}</p>
+                <h2 className="font-display text-2xl font-light leading-snug mb-1 group-hover:text-muted transition-colors">
+                  {post.title}
+                </h2>
+                <p className="text-xs text-muted italic mb-2">{post.titleEn}</p>
+                <p className="text-xs text-muted leading-relaxed mb-3">{post.excerpt}</p>
+                <div className="flex items-center gap-4 text-xs text-dim">
+                  <span>♡ {post.likes}</span>
+                  <span>댓글 {post.comments}</span>
+                </div>
+              </Link>
             </div>
-          </Link>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   )
