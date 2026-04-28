@@ -9,7 +9,7 @@ const leftLinks = [
 ]
 const rightLinks = [
   { href: '/shop', label: 'Shop' },
-  { href: '/about', label: 'About' },
+  { href: '/hello', label: 'Hello' },
   { href: '/contact', label: 'Contact' },
 ]
 
