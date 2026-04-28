@@ -34,7 +34,7 @@ export default function Nav() {
 
         <Link href="/" className="absolute left-1/2 -translate-x-1/2">
           <span className="font-display text-xl font-light tracking-[0.15em] text-ink uppercase">
-            Daebong Kim
+            DBNG
           </span>
         </Link>
 
