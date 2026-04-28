@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garant, Noto_Sans_KR } from 'next/font/google'
+import { Playfair_Display, Noto_Sans_KR } from 'next/font/google'
 import './globals.css'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 
-const cormorant = Cormorant_Garant({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+  weight: ['400', '500', '600'],
   variable: '--font-display',
 })
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={`${cormorant.variable} ${notoSansKR.variable}`}>
+    <html lang="ko" className={`${playfair.variable} ${notoSansKR.variable}`}>
       <body className="font-body">
         <Nav />
         <main>{children}</main>
